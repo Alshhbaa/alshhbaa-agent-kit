@@ -24,8 +24,18 @@ alshhbaa-agent-kit/
 ├── LICENSE                            # MIT License
 ├── .gitignore                         # Standard git ignore rules
 └── skills/
-    └── alshhbaa-store/
-        └── SKILL.md                   # Agent skill definition conforming to skills.sh
+    ├── alshhbaa-store/
+    │   └── SKILL.md                   # End-to-end store browsing, cart sync & HITL checkout
+    ├── alshhbaa-catalog-search/
+    │   └── SKILL.md                   # Catalog search, cursor pagination & Markdown twins
+    ├── alshhbaa-cart-checkout/
+    │   └── SKILL.md                   # Cart validation, 15% VAT, shipping & coupon checks
+    ├── alshhbaa-order-tracking/
+    │   └── SKILL.md                   # Tokenized order tracking & async PDF invoices
+    ├── alshhbaa-mcp-integration/
+    │   └── SKILL.md                   # Product & Docs MCP, zero-auth onboarding & sandbox
+    └── alshhbaa-lighting-advisor/
+        └── SKILL.md                   # Chandelier sizing, guides, installation & custom quotes
 ```
 
 ---
@@ -34,10 +44,9 @@ alshhbaa-agent-kit/
 
 ### 1. Using with Model Context Protocol (MCP)
 
-Alshhbaa Brassware provides a remote streamable HTTP MCP server at:
-```
-https://shop.alshhbaa.com/.well-known/mcp
-```
+Alshhbaa Brassware provides two remote streamable HTTP MCP servers:
+- **Product & Commerce MCP:** `https://shop.alshhbaa.com/.well-known/mcp`
+- **Documentation MCP:** `https://shop.alshhbaa.com/docs/mcp`
 
 #### In Claude Desktop / Cline / Cursor (`claude_desktop_config.json` or `mcp.json`):
 ```json
@@ -46,23 +55,36 @@ https://shop.alshhbaa.com/.well-known/mcp
     "alshhbaa-store": {
       "type": "streamable-http",
       "url": "https://shop.alshhbaa.com/.well-known/mcp"
+    },
+    "alshhbaa-docs": {
+      "type": "streamable-http",
+      "url": "https://shop.alshhbaa.com/docs/mcp"
     }
   }
 }
 ```
 
-The server provides:
-- **`search_products`**: Fast public catalog search suggestions for chandeliers, lamps, and glassware.
-- **`read_docs`**: Access to store developer guides, OpenAPI specifications, and policy documents.
-- **UI Resources**: Interactive HTML components for developer portals and catalog search surfaces.
+The servers provide:
+- **Product MCP (`/.well-known/mcp`):** `search_products`, `get_product_details`, `list_categories`, `validate_cart`, plus `ui://alshhbaa/catalog-search.html`
+- **Documentation MCP (`/docs/mcp`):** `read_docs`, `list_docs`, plus `ui://alshhbaa/developer-portal.html`
 
 ### 2. Using with Agent Plugins & Skills (`skills.sh`)
 
-Install or load the `alshhbaa-store` skill directly:
-- **Skill Path:** [`skills/alshhbaa-store/SKILL.md`](skills/alshhbaa-store/SKILL.md)
-- **Plugin Manifest:** [`plugin.json`](plugin.json)
+Install all 6 skills at once:
+```bash
+npx skills add Alshhbaa/alshhbaa-agent-kit
+```
 
-The skill instructs agents how to browse products, check Saudi shipping carrier fees, and validate shopping carts before handoff to checkout.
+| Skill | Capability Area | Path |
+|---|---|---|
+| `alshhbaa-store` | End-to-end store operations & rules | [`skills/alshhbaa-store/SKILL.md`](skills/alshhbaa-store/SKILL.md) |
+| `alshhbaa-catalog-search` | Catalog search, cursor pagination & Markdown twins | [`skills/alshhbaa-catalog-search/SKILL.md`](skills/alshhbaa-catalog-search/SKILL.md) |
+| `alshhbaa-cart-checkout` | Cart sync, VAT, shipping, coupons & HITL checkout | [`skills/alshhbaa-cart-checkout/SKILL.md`](skills/alshhbaa-cart-checkout/SKILL.md) |
+| `alshhbaa-order-tracking` | Order status polling & async 202 PDF invoices | [`skills/alshhbaa-order-tracking/SKILL.md`](skills/alshhbaa-order-tracking/SKILL.md) |
+| `alshhbaa-mcp-integration` | Dual MCP servers, zero-auth onboarding & sandbox | [`skills/alshhbaa-mcp-integration/SKILL.md`](skills/alshhbaa-mcp-integration/SKILL.md) |
+| `alshhbaa-lighting-advisor` | Chandelier sizing, guides, Jeddah install & custom quotes | [`skills/alshhbaa-lighting-advisor/SKILL.md`](skills/alshhbaa-lighting-advisor/SKILL.md) |
+
+- **Plugin Manifest:** [`plugin.json`](plugin.json)
 
 ### 3. Direct REST API & OpenAPI 3.1
 
@@ -75,13 +97,15 @@ Key REST API endpoints:
 
 | Endpoint | Method | Description | Auth |
 |---|---|---|---|
+| `/api/v1/agents/register` | `GET`, `POST` | Free-tier zero-auth onboarding & sandbox metadata | None (Public) |
 | `/api/v1/products` | `GET` | Cursor-paginated catalog listing with filters | None (Public) |
 | `/api/v1/search/suggestions` | `GET` | Fast suggestions search by query `?q=` | None (Public) |
 | `/api/v1/cities` | `GET` | Search supported Saudi cities for shipping | None (Public) |
-| `/api/v1/shipping-carriers` | `GET` | Live shipping quotes based on city & items | None (Public) |
-| `/api/v1/cart/sync` | `POST` | Server-side cart validation and stock checking | None (`Idempotency-Key`) |
-| `/api/v1/orders/{id}/status` | `GET` | Order fulfillment status & shipment tracking | Customer Token |
-| `/api/v1/orders/{id}/invoice/jobs` | `POST` | Asynchronous PDF invoice generation | Customer Token |
+| `/api/v1/address-suggestions` | `GET` | Address and short-address suggestions | None (Public) |
+| `/api/v1/cart/sync` | `POST` | Server-side cart validation, stock & `isFreeShipping` flags | None (`Idempotency-Key`) |
+| `/api/v1/coupons/validate` | `POST` | Live coupon discount validation | None (`Idempotency-Key`) |
+| `/api/v1/orders/{id}/status` | `GET`, `POST` | Order fulfillment status & shipment tracking | Customer Token |
+| `/api/v1/orders/{id}/invoice/jobs` | `POST` | Asynchronous PDF invoice generation (`202` + polling) | Customer Token |
 
 ---
 
@@ -106,7 +130,10 @@ For full rules and agent instructions, see [AGENTS.md](AGENTS.md).
 - **Agent Skills Index:** [shop.alshhbaa.com/.well-known/agent-skills/index.json](https://shop.alshhbaa.com/.well-known/agent-skills/index.json)
 - **Agent Permissions:** [shop.alshhbaa.com/.well-known/agent-permissions.json](https://shop.alshhbaa.com/.well-known/agent-permissions.json)
 - **LLMs Briefing:** [shop.alshhbaa.com/llms.txt](https://shop.alshhbaa.com/llms.txt) & [shop.alshhbaa.com/agenticweb.md](https://shop.alshhbaa.com/agenticweb.md)
+- **API Documentation:** [shop.alshhbaa.com/docs/api](https://shop.alshhbaa.com/docs/api)
 - **Developer Portal:** [shop.alshhbaa.com/developers](https://shop.alshhbaa.com/developers)
+- **Sandbox & Test Mode:** [shop.alshhbaa.com/sandbox](https://shop.alshhbaa.com/sandbox) (`https://dev-shop.alshhbaa.com`)
+- **Buying Guides Index:** [shop.alshhbaa.com/articles/llms.txt](https://shop.alshhbaa.com/articles/llms.txt)
 
 ---
 
