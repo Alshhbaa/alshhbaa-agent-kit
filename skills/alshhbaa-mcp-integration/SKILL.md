@@ -47,9 +47,8 @@ Interactive MCP App UI resources:
   curl -s -X POST "https://shop.alshhbaa.com/api/v1/agents/register" \
     -H "Content-Type: application/json" -d '{}'
   ```
-- **Sandbox & Staging Origin:**
+- **Sandbox:**
   - Sandbox guide & JSON descriptor: `https://shop.alshhbaa.com/sandbox`
-  - Staging sandbox host: `https://dev-shop.alshhbaa.com` (mirrored `/api/v1/*` and MCP endpoints for safe integration testing)
 
 ## 3. Machine-Readable Discovery Map
 

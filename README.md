@@ -142,7 +142,7 @@ For full rules and agent instructions, see [AGENTS.md](AGENTS.md).
 - **LLMs Briefing:** [shop.alshhbaa.com/llms.txt](https://shop.alshhbaa.com/llms.txt) & [shop.alshhbaa.com/agenticweb.md](https://shop.alshhbaa.com/agenticweb.md)
 - **API Documentation:** [shop.alshhbaa.com/docs/api](https://shop.alshhbaa.com/docs/api)
 - **Developer Portal:** [shop.alshhbaa.com/developers](https://shop.alshhbaa.com/developers)
-- **Sandbox & Test Mode:** [shop.alshhbaa.com/sandbox](https://shop.alshhbaa.com/sandbox) (`https://dev-shop.alshhbaa.com`)
+- **Sandbox & Test Mode:** [shop.alshhbaa.com/sandbox](https://shop.alshhbaa.com/sandbox)
 - **Buying Guides Index:** [shop.alshhbaa.com/articles/llms.txt](https://shop.alshhbaa.com/articles/llms.txt)
 
 ---

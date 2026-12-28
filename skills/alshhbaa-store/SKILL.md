@@ -15,7 +15,7 @@ Use this skill when an AI agent needs an end-to-end overview to browse, search, 
 - **Documentation MCP Server (Streamable HTTP):** `https://shop.alshhbaa.com/docs/mcp`
 - **OpenAPI 3.1 Specification:** `https://shop.alshhbaa.com/openapi.json`
 - **API Documentation & Developer Portal:** `https://shop.alshhbaa.com/docs/api` and `https://shop.alshhbaa.com/developers`
-- **Sandbox & Test Environment:** `https://shop.alshhbaa.com/sandbox` (staging origin: `https://dev-shop.alshhbaa.com`)
+- **Sandbox & Test Environment:** `https://shop.alshhbaa.com/sandbox`
 - **Agent Governance:** `https://shop.alshhbaa.com/.well-known/agent-permissions.json`
 - **Authentication:** Free tier with zero-auth anonymous access for public browsing, search, catalog, city/address lookups, coupon validation, and cart sync. Order status and PDF invoices require a customer-provided order access token.
 
