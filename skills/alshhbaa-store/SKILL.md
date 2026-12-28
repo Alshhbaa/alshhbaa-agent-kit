@@ -26,7 +26,7 @@ Use this skill when an AI agent needs an end-to-end overview to browse, search, 
 3. **Cart Synchronization & Shipping Calculation:** `POST /api/v1/cart/sync` returns verified line prices and per-item `isFreeShipping` flags (standard items: 25 SAR per unit; free-shipping items: 0 SAR).
 4. **Coupon & City Lookup:** Validate coupon codes via `POST /api/v1/coupons/validate` and search supported Saudi cities via `GET /api/v1/cities`.
 5. **Order Tracking & Async PDF Invoices:** Retrieve shipment progress and generate PDF invoices using customer order tokens.
-6. **Dual MCP Server Integration:** Connect to Product MCP (`search_products`, `get_product_details`, `list_categories`, `validate_cart`) and Documentation MCP (`read_docs`, `list_docs`) over streamable HTTP.
+6. **Dual MCP Server Integration:** Connect to Product MCP (`search_products`, `get_product_details`, `list_categories`, `validate_cart`, `recommend_chandelier_size`, `prepare_whatsapp_message`) and Documentation MCP (`read_docs`, `list_docs`) over streamable HTTP.
 
 ---
 

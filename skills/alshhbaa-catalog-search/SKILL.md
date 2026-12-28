@@ -55,9 +55,11 @@ Any HTML storefront route supports `.md` suffixes or `Accept: text/markdown` con
 
 Connect to `https://shop.alshhbaa.com/.well-known/mcp` (Streamable HTTP) and invoke:
 
-- `search_products`: Search published products (`query`, `limit`).
+- `search_products`: Search published products by words (`query`), department (`category`) or budget with VAT (`maxPrice`). `inStockOnly` leaves out sold-out pieces.
 - `get_product_details`: Fetch full specifications, option groups, SKU, stock, and live SAR price by `slug`, `id`, or `name`.
 - `list_categories`: List active store categories and storefront URLs.
+- `recommend_chandelier_size`: Chandelier size and number for a room, majlis, dining table, stairwell, dome or hall, in metres, with pieces in stock that fit.
+- `prepare_whatsapp_message`: A WhatsApp link with the chosen pieces written in. Give it to the shopper; nothing is sent.
 
 ## Rules for Presenting Catalog Results
 

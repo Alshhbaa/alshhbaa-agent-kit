@@ -13,7 +13,7 @@ Alshhbaa operates two dedicated MCP servers (no API key required):
 
 | Server | Endpoint | Server Card | Tools |
 |---|---|---|---|
-| **Product & Commerce MCP** | `https://shop.alshhbaa.com/.well-known/mcp` | `/.well-known/mcp/server-card.json` | `search_products`, `get_product_details`, `list_categories`, `validate_cart` |
+| **Product & Commerce MCP** | `https://shop.alshhbaa.com/.well-known/mcp` | `/.well-known/mcp/server-card.json` | `search_products`, `get_product_details`, `list_categories`, `validate_cart`, `recommend_chandelier_size`, `prepare_whatsapp_message` |
 | **Documentation MCP** | `https://shop.alshhbaa.com/docs/mcp` | `/docs/mcp/server-card.json` | `read_docs`, `list_docs` |
 
 ### Client Configuration (`mcp.json` / Cursor / Claude Desktop)

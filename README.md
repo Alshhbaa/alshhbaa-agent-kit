@@ -82,7 +82,7 @@ claude mcp add --transport http alshhbaa-projects https://alshhbaa.com/mcp
 ```
 
 The servers provide:
-- **Store:** `search_products`, `get_product_details`, `list_categories`, `validate_cart`, plus `ui://alshhbaa/catalog-search.html`
+- **Store:** `search_products`, `get_product_details`, `list_categories`, `validate_cart`, `recommend_chandelier_size`, `prepare_whatsapp_message`, plus `ui://alshhbaa/catalog-search.html`
 - **Projects and services:** `search_projects`, `get_service_details`, `get_pricing_guidance`, `get_contact_channels`, `get_site_summary`, `list_public_resources`
 - **Developer documentation:** `read_docs`, `list_docs`
 
@@ -118,6 +118,8 @@ Key REST API endpoints:
 | `/api/v1/agents/register` | `GET`, `POST` | Free-tier zero-auth onboarding & sandbox metadata | None (Public) |
 | `/api/v1/products` | `GET` | Cursor-paginated catalog listing with filters | None (Public) |
 | `/api/v1/search/suggestions` | `GET` | Fast suggestions search by query `?q=` | None (Public) |
+| `/api/v1/chandelier-size` | `GET` | Chandelier size for a space, with pieces in stock that fit | None (Public) |
+| `/api/v1/whatsapp-message` | `GET` | WhatsApp link with chosen pieces, for the shopper to send | None (Public) |
 | `/api/v1/cities` | `GET` | Search supported Saudi cities for shipping | None (Public) |
 | `/api/v1/address-suggestions` | `GET` | Address and short-address suggestions | None (Public) |
 | `/api/v1/cart/sync` | `POST` | Server-side cart validation, stock & `isFreeShipping` flags | None (`Idempotency-Key`) |

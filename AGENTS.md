@@ -158,7 +158,7 @@ All API responses include rate limit headers:
 ## 6. Remote Model Context Protocol (MCP) Servers
 
 Alshhbaa Brassware operates two streamable HTTP MCP servers (JSON-RPC 2.0):
-- **Product MCP (`https://shop.alshhbaa.com/.well-known/mcp`):** `search_products`, `get_product_details`, `list_categories`, `validate_cart` (resource: `ui://alshhbaa/catalog-search.html`).
+- **Product MCP (`https://shop.alshhbaa.com/.well-known/mcp`):** `search_products`, `get_product_details`, `list_categories`, `validate_cart`, `recommend_chandelier_size`, `prepare_whatsapp_message` (resource: `ui://alshhbaa/catalog-search.html`).
 - **Documentation MCP (`https://shop.alshhbaa.com/docs/mcp`):** `read_docs`, `list_docs` (resource: `ui://alshhbaa/developer-portal.html`).
 
 ---
