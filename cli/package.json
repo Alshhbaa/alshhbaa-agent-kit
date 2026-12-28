@@ -1,0 +1,22 @@
+{
+  "name": "alshhbaa",
+  "version": "1.0.0",
+  "description": "Official CLI and JavaScript SDK for Alshhbaa Brassware (نحاسيات الشهباء): search chandeliers, check live prices and stock, price a cart, track orders and browse projects.",
+  "type": "module",
+  "bin": { "alshhbaa": "bin/alshhbaa.js" },
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "types": "./src/index.d.ts",
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "homepage": "https://alshhbaa.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alshhbaa/alshhbaa-agent-kit.git",
+    "directory": "cli"
+  },
+  "bugs": { "url": "https://github.com/Alshhbaa/alshhbaa-agent-kit/issues" },
+  "author": "Alshhbaa Brassware <Contact@alshhbaa.com> (https://shop.alshhbaa.com)",
+  "license": "MIT",
+  "keywords": ["alshhbaa", "cli", "sdk", "chandelier", "lighting", "ecommerce", "saudi-arabia", "ai-agents", "mcp", "نحاسيات-الشهباء"]
+}

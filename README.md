@@ -23,6 +23,7 @@ alshhbaa-agent-kit/
 ├── mcp.json                           # MCP remote streamable HTTP server configuration
 ├── LICENSE                            # MIT License
 ├── .gitignore                         # Standard git ignore rules
+├── cli/                               # `alshhbaa` npm package: CLI and JavaScript SDK
 └── skills/
     ├── alshhbaa-store/
     │   └── SKILL.md                   # End-to-end store browsing, cart sync & HITL checkout
@@ -41,6 +42,15 @@ alshhbaa-agent-kit/
 ---
 
 ## ⚡ Quickstart
+
+### Command line and JavaScript SDK
+
+```bash
+npx alshhbaa search "ثريا كريستال" --limit 5
+npx alshhbaa cart ttd-3374 --json
+```
+
+No install, account or API key. All commands and the SDK are in [`cli/README.md`](cli/README.md).
 
 ### 1. Using with Model Context Protocol (MCP)
 

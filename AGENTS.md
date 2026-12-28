@@ -139,7 +139,7 @@ All API responses include rate limit headers:
     ]
   }
   ```
-- **Response:** Detailed line items with verified server-side unit prices (15% VAT included), per-item `isFreeShipping` flags (standard items: 25 SAR/unit; free-shipping items: 0 SAR), subtotal, tax amount, and stock warnings if quantity exceeds available inventory.
+- **Response:** Detailed line items with verified server-side unit prices (`unitPrice` is **before** VAT: multiply by 1.15 for the shop price; the MCP `validate_cart` tool and the `alshhbaa` CLI return VAT-inclusive totals), per-item `isFreeShipping` flags (standard items: 25 SAR/unit; free-shipping items: 0 SAR), subtotal, tax amount, and stock warnings if quantity exceeds available inventory.
 
 ### 4. Order Management & Invoices
 
