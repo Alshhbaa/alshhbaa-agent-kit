@@ -101,7 +101,7 @@ export interface Client {
     next_cursor: string | null;
     projects: Project[];
   }>;
-  searchProjects(options: { query: string; locale?: Locale }): Promise<Array<Record<string, unknown>>>;
+  searchProjects(options: { query: string; locale?: Locale; limit?: number }): Promise<Array<Record<string, unknown>>>;
   getPricing(options?: { locale?: Locale }): Promise<Record<string, unknown>>;
   getContact(): Promise<Record<string, unknown>>;
   getStatus(): Promise<Record<string, unknown>>;

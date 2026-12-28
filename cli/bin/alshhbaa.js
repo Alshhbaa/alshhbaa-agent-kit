@@ -118,7 +118,9 @@ const commands = {
   async projects(api, words, options, { lang }) {
     const arabic = lang === 'ar';
     if (words.length) {
-      const data = await api.searchProjects({ query: words.join(' '), locale: lang });
+      if (options.category || options.cursor)
+        throw new UsageError('--category and --cursor list projects; leave out the search words to use them');
+      const data = await api.searchProjects({ query: words.join(' '), locale: lang, limit: options.limit });
       const url = (p) => `https://alshhbaa.com/${arabic ? '' : 'en/'}projects/${p.slug}/`;
       return [data, data.map((p) => `${p.name}  (${p.location})\n  ${url(p)}`).join('\n') || 'No projects found'];
     }

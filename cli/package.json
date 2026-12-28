@@ -1,6 +1,6 @@
 {
   "name": "alshhbaa",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Official CLI and JavaScript SDK for Alshhbaa Brassware (نحاسيات الشهباء): search chandeliers, check live prices and stock, price a cart, track orders and browse projects.",
   "type": "module",
   "bin": { "alshhbaa": "bin/alshhbaa.js" },

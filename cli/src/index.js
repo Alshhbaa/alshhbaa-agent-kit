@@ -1,4 +1,4 @@
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 export class AlshhbaaError extends Error {
   constructor(message, { status = 0, code = 'error', retryAfter } = {}) {
@@ -142,8 +142,9 @@ export function createClient({
     listProjects({ category, limit = 10, cursor } = {}) {
       return request(site('/api/v1/projects', { category, limit, cursor }));
     },
-    async searchProjects({ query, locale = 'en' }) {
-      return (await siteTool('search_projects', { query, locale })).projects;
+    // The site answers with its few best matches and takes no limit itself.
+    async searchProjects({ query, locale = 'en', limit }) {
+      return (await siteTool('search_projects', { query, locale })).projects.slice(0, limit);
     },
     getPricing({ locale = 'en' } = {}) {
       return siteTool('get_pricing_guidance', { locale });
