@@ -54,9 +54,16 @@ No install, account or API key. All commands and the SDK are in [`cli/README.md`
 
 ### 1. Using with Model Context Protocol (MCP)
 
-Alshhbaa Brassware provides two remote streamable HTTP MCP servers:
-- **Product & Commerce MCP:** `https://shop.alshhbaa.com/.well-known/mcp`
-- **Documentation MCP:** `https://shop.alshhbaa.com/docs/mcp`
+Alshhbaa Brassware provides these remote streamable HTTP MCP servers:
+- **Store:** `https://shop.alshhbaa.com/.well-known/mcp`
+- **Projects and services:** `https://alshhbaa.com/mcp`
+- **Developer documentation:** `https://shop.alshhbaa.com/docs/mcp` and `https://alshhbaa.com/docs/mcp`
+
+#### In Claude Code:
+```bash
+claude mcp add --transport http alshhbaa-store https://shop.alshhbaa.com/.well-known/mcp
+claude mcp add --transport http alshhbaa-projects https://alshhbaa.com/mcp
+```
 
 #### In Claude Desktop / Cline / Cursor (`claude_desktop_config.json` or `mcp.json`):
 ```json
@@ -66,17 +73,18 @@ Alshhbaa Brassware provides two remote streamable HTTP MCP servers:
       "type": "streamable-http",
       "url": "https://shop.alshhbaa.com/.well-known/mcp"
     },
-    "alshhbaa-docs": {
+    "alshhbaa-projects": {
       "type": "streamable-http",
-      "url": "https://shop.alshhbaa.com/docs/mcp"
+      "url": "https://alshhbaa.com/mcp"
     }
   }
 }
 ```
 
 The servers provide:
-- **Product MCP (`/.well-known/mcp`):** `search_products`, `get_product_details`, `list_categories`, `validate_cart`, plus `ui://alshhbaa/catalog-search.html`
-- **Documentation MCP (`/docs/mcp`):** `read_docs`, `list_docs`, plus `ui://alshhbaa/developer-portal.html`
+- **Store:** `search_products`, `get_product_details`, `list_categories`, `validate_cart`, plus `ui://alshhbaa/catalog-search.html`
+- **Projects and services:** `search_projects`, `get_service_details`, `get_pricing_guidance`, `get_contact_channels`, `get_site_summary`, `list_public_resources`
+- **Developer documentation:** `read_docs`, `list_docs`
 
 ### 2. Using with Agent Plugins & Skills (`skills.sh`)
 

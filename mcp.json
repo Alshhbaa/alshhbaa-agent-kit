@@ -5,6 +5,10 @@
       "type": "streamable-http",
       "url": "https://shop.alshhbaa.com/.well-known/mcp"
     },
+    "alshhbaa-projects": {
+      "type": "streamable-http",
+      "url": "https://alshhbaa.com/mcp"
+    },
     "alshhbaa-docs": {
       "type": "streamable-http",
       "url": "https://shop.alshhbaa.com/docs/mcp"

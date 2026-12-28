@@ -1,31 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alshhbaa Brassware · AI Agent Kit & MCP Directory</title>
-  <meta name="description" content="AI Agent Kit and Developer Directory for Alshhbaa Brassware (نحاسيات الشهباء). Fast MCP server endpoints, agent skill installation commands, and official shop catalog.">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alshhbaa Brassware CLI, MCP Servers and AI Agent Skills</title>
+  <meta name="description" content="Connect an AI assistant to Alshhbaa Brassware (نحاسيات الشهباء): npm command line tool, JavaScript SDK, MCP servers and agent skills for chandelier search, live prices, stock and finished projects.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://alshhbaa.github.io/alshhbaa-agent-kit/">
-
-  <!-- Open Graph -->
+  <link rel="icon" href="https://shop.alshhbaa.com/favicon.ico">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alshhbaa.github.io/alshhbaa-agent-kit/">
-  <meta property="og:title" content="Alshhbaa Brassware · AI Agent Kit">
-  <meta property="og:description" content="Connect AI agents to Alshhbaa Brassware via standard MCP and skills commands.">
-  <meta property="og:image" content="https://shop.alshhbaa.com/logo.svg">
+  <meta property="og:title" content="Alshhbaa Brassware CLI, MCP Servers and AI Agent Skills">
+  <meta property="og:description" content="Search chandeliers, read live prices and stock, and browse finished projects from any AI assistant. No account or API key.">
+  <meta property="og:image" content="https://shop.alshhbaa.com/api/og?type=default&amp;id=0">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@al_shhbaa_m">
-
-  <!-- Typography: Sentient & Tajawal -->
-  <link rel="preconnect" href="https://api.fontshare.com">
-  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400,500,700&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <!-- SEO Schema Graph: Organization + WebSite + OnlineStore -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://alshhbaa.com/assets/fonts/Thmanyah-Font-Family/thmanyahserifdisplay-Bold.woff2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,19 +28,10 @@
         "alternateName": ["شركة نحاسيات الشهباء", "نحاسيات الشهباء"],
         "url": "https://alshhbaa.com/",
         "logo": "https://shop.alshhbaa.com/logo.svg",
-        "email": "Contact@alshhbaa.com",
-        "telephone": "+966547323390",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Al-Khair Commercial Center, Aziziyah",
-          "addressLocality": "Jeddah",
-          "addressRegion": "Makkah Province",
-          "postalCode": "23334",
-          "addressCountry": "SA"
-        },
         "sameAs": [
           "https://shop.alshhbaa.com/",
           "https://github.com/Alshhbaa",
+          "https://www.npmjs.com/package/alshhbaa",
           "https://www.wikidata.org/wiki/Q141521866",
           "https://x.com/al_shhbaa_m",
           "https://www.instagram.com/al_shhbaa_m",
@@ -58,677 +40,380 @@
         ]
       },
       {
-        "@type": "WebSite",
-        "@id": "https://alshhbaa.com/#website",
-        "url": "https://alshhbaa.com/",
-        "name": "Alshhbaa Brassware (Architectural Lighting & Luxury Chandeliers)",
-        "publisher": { "@id": "https://alshhbaa.com/#organization" },
-        "inLanguage": ["en", "ar"]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://shop.alshhbaa.com/#website",
-        "url": "https://shop.alshhbaa.com/",
-        "name": "Alshhbaa Brassware Online Store (متجر نحاسيات الشهباء)",
-        "publisher": { "@id": "https://alshhbaa.com/#organization" },
-        "inLanguage": "ar"
-      },
-      {
-        "@type": "OnlineStore",
-        "@id": "https://shop.alshhbaa.com/#store",
-        "name": "Alshhbaa Brassware Store",
-        "alternateName": "متجر نحاسيات الشهباء",
-        "url": "https://shop.alshhbaa.com/",
-        "parentOrganization": { "@id": "https://alshhbaa.com/#organization" }
+        "@type": "SoftwareApplication",
+        "name": "alshhbaa",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Node.js 18 or newer",
+        "url": "https://www.npmjs.com/package/alshhbaa",
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SAR" },
+        "publisher": { "@id": "https://alshhbaa.com/#organization" }
       }
     ]
   }
   </script>
-
   <style>
-    :root {
-      --bg: #09090b;
-      --surface: #141417;
-      --surface-hover: #1c1c21;
-      --surface-code: #000000;
-      --ink: #f4f4f5;
-      --muted: #a1a1aa;
-      --subtle: #71717a;
-      --btn-bg: #ffffff;
-      --btn-fg: #09090b;
-      --btn-hover: #e4e4e7;
-      --font-en: "Sentient", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-ar: "Tajawal", -apple-system, BlinkMacSystemFont, sans-serif;
+    @font-face {
+      font-family: 'Thmanyah Serif Display';
+      src: url('https://alshhbaa.com/assets/fonts/Thmanyah-Font-Family/thmanyahserifdisplay-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Thmanyah Sans';
+      src: url('https://alshhbaa.com/assets/fonts/Thmanyah-Font-Family/thmanyahsans-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Thmanyah Sans';
+      src: url('https://alshhbaa.com/assets/fonts/Thmanyah-Font-Family/thmanyahsans-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* White, because the store's photos are shot on white: the chandeliers hang on the page itself. */
+    :root {
+      color-scheme: light;
+      --ink: #17181a;
+      --muted: #5a6066;
+      --line: #dbe2e7;
+      --ice: #edf3f6;
+      --code: #15181b;
+      --code-ink: #eef5f9;
+      --code-muted: #a9bac5;
+      --gold: #c9a227;
+      --display: 'Thmanyah Serif Display', Tahoma, serif;
+      --text: 'Thmanyah Sans', Tahoma, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Thmanyah Sans', monospace;
+    }
+
+    html { scroll-padding-block-start: 1.5rem; }
 
     body {
-      background-color: var(--bg);
+      background: #fff;
       color: var(--ink);
-      font-family: var(--font-en);
-      font-weight: 400;
-      line-height: 1.65;
-      min-height: 100dvh;
+      font: 400 1.0625rem/1.7 var(--text);
       -webkit-font-smoothing: antialiased;
     }
 
-    html[dir="rtl"] body {
-      font-family: var(--font-ar);
+    html[lang='en'] .ar, html[lang='ar'] .en { display: none; }
+
+    .wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+
+    a { color: inherit; text-underline-offset: 0.25em; text-decoration-color: #aebbc4; }
+    a:hover { text-decoration-color: currentcolor; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+
+    h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+    h1 { font-size: clamp(2.35rem, 5.2vw, 4.1rem); line-height: 1.18; }
+    h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); }
+    h3 { font-size: 1.25rem; }
+    html[lang='ar'] :is(h1, h2, h3) { line-height: 1.5; }
+
+    button { font: inherit; cursor: pointer; }
+
+    /* ── Top ── */
+    .top { display: flex; align-items: center; gap: 1.5rem; padding-block: 1.25rem; }
+    .top .logo { margin-inline-end: auto; }
+    .top img { display: block; width: auto; height: 3.25rem; }
+    .top a:not(.logo) { padding-block: 0.6rem; }
+    .lang { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 0.5rem; background: #fff; color: var(--ink); }
+    .lang:hover { background: var(--ice); }
+
+    /* ── Opening ── */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 1rem 3rem; padding-block-end: 4rem; }
+    .hero p { max-width: 34rem; margin-block: 1.25rem 2rem; color: var(--muted); font-size: 1.2rem; }
+    .hero img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+
+    /* ── Commands ── */
+    .cmd { display: flex; align-items: stretch; border-radius: 0.6rem; background: var(--code); color: var(--code-ink); direction: ltr; text-align: left; overflow: hidden; }
+    .cmd + .cmd, .cmd + p, p + .cmd { margin-block-start: 0.75rem; }
+    .cmd pre { flex: 1; min-width: 0; padding: 1rem 1.15rem; font: 0.95rem/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .cmd code { font: inherit; }
+    .cmd button { flex: none; min-width: 5rem; padding-inline: 1rem; border: 0; border-inline-start: 1px solid #ffffff1f; background: transparent; color: var(--code-muted); font-size: 0.9rem; }
+    .cmd button:hover { background: #ffffff14; color: #fff; }
+    .cmd button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+
+    /* ── What a search returns ── */
+    .found { padding-block: 3.5rem 4.5rem; border-block-start: 1px solid var(--line); }
+    .found > p { max-width: 40rem; margin-block-start: 0.5rem; color: var(--muted); }
+    .pieces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-block-start: 2rem; list-style: none; }
+    .pieces a { display: block; text-decoration: none; }
+    .pieces img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+    .pieces span { display: block; margin-block-start: 0.75rem; text-align: right; }
+    .pieces a:hover span { text-decoration: underline; }
+    .pieces code { display: block; color: var(--muted); font: 0.85rem/1.8 var(--mono); text-align: right; }
+
+    /* ── Ways to connect ── */
+    .ways { background: var(--ice); padding-block: 4.5rem; }
+    .way { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 1.25rem 4rem; padding-block: 3rem; border-block-start: 1px solid #cbd6dd; }
+    .way:first-of-type { margin-block-start: 2.5rem; }
+    .way:last-child { padding-block-end: 0; }
+    .way > * { min-width: 0; }
+    .way > div:first-child p { margin-block-start: 0.6rem; color: var(--muted); }
+    .way h3 { font-size: 1.6rem; }
+    .way h4 { margin-block: 2rem 0.6rem; font-size: 1.0625rem; }
+    .way h4:first-child { margin-block-start: 0; }
+
+    dl { margin-block-start: 1.5rem; }
+    dl div { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 0 1.5rem; padding-block: 0.6rem; }
+    dl div + div { border-block-start: 1px solid #d5dfe5; }
+    dt { font: 0.95rem/1.8 var(--mono); overflow-wrap: anywhere; }
+    dt bdi { direction: ltr; }
+    dd { color: var(--muted); }
+
+    .flag { white-space: nowrap; }
+
+    /* ── Limits ── */
+    .limits { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 1.25rem 4rem; padding-block: 4.5rem; }
+    .limits ul { display: grid; gap: 0.9rem; list-style: none; }
+    .limits li { padding-inline-start: 1.6rem; position: relative; }
+    .limits li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: 0.62em; width: 0.6rem; height: 0.6rem; background: var(--gold); transform: rotate(45deg); }
+
+    /* ── End ── */
+    footer { border-block-start: 1px solid var(--line); padding-block: 3rem; font-size: 0.98rem; }
+    .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; }
+    .links h2 { font-size: 1.15rem; }
+    .links ul { margin-block-start: 0.5rem; list-style: none; }
+    .links a { display: inline-block; padding-block: 0.3rem; }
+    .legal { margin-block-start: 2.5rem; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: minmax(0, 1fr); padding-block-end: 3rem; }
+      .hero img { order: -1; width: min(100%, 24rem); margin-inline: auto; }
+      .pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
+      .way, .limits { grid-template-columns: minmax(0, 1fr); }
+      .way { padding-block: 2.25rem; }
+      .ways, .limits { padding-block: 3.25rem; }
     }
 
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 1.5rem) 6rem;
+    @media (max-width: 560px) {
+      .top { gap: 1rem; }
+      .top img { height: 2.6rem; }
+      .lang { padding-inline: 0.75rem; }
+      .hero p { font-size: 1.1rem; }
+      .cmd pre { font-size: 0.85rem; }
+      .cmd button { min-width: 4.25rem; padding-inline: 0.75rem; }
+      dl div { grid-template-columns: minmax(0, 1fr); }
+      .links { grid-template-columns: minmax(0, 1fr); }
+      .links a { padding-block: 0.55rem; }
     }
 
-    /* Top Nav */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: clamp(2.5rem, 5vw, 4rem);
-    }
-
-    .brand-link {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-    }
-
-    .brand-logo {
-      width: clamp(140px, 30vw, 175px);
-      height: auto;
-      display: block;
-    }
-
-    .lang-toggle {
-      display: flex;
-      background: var(--surface);
-      border-radius: 6px;
-      padding: 3px;
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: 0;
-      color: var(--muted);
-      padding: 8px 14px;
-      min-height: 40px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      border-radius: 4px;
-      transition: color 0.15s, background-color 0.15s;
-    }
-
-    .lang-btn.active {
-      background: var(--surface-hover);
-      color: var(--ink);
-    }
-
-    /* Hero */
-    header {
-      margin-bottom: clamp(3rem, 5vw, 4.5rem);
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      color: var(--ink);
-      margin-bottom: 1.25rem;
-    }
-
-    .lead {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      color: var(--muted);
-      max-width: 740px;
-      line-height: 1.7;
-      font-weight: 400;
-      margin-bottom: 2rem;
-    }
-
-    .supported-agents {
-      font-size: 0.9rem;
-      color: var(--subtle);
-      margin-bottom: 2rem;
-      line-height: 1.6;
-    }
-
-    .supported-agents strong {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .btn-main {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--btn-bg);
-      color: var(--btn-fg);
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      padding: 0.85rem 1.5rem;
-      min-height: 48px;
-      border-radius: 6px;
-      transition: background-color 0.15s;
-    }
-
-    .btn-main:hover {
-      background: var(--btn-hover);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      padding: 0.85rem 1.5rem;
-      min-height: 48px;
-      border-radius: 6px;
-      transition: background-color 0.15s;
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-    }
-
-    /* Sections */
-    section {
-      margin-bottom: clamp(3rem, 6vw, 4.5rem);
-    }
-
-    h2 {
-      font-size: clamp(1.4rem, 3.5vw, 1.75rem);
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-intro {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
-
-    /* Code & Install Commands */
-    .install-card {
-      background: var(--surface);
-      border-radius: 8px;
-      padding: clamp(1.25rem, 3vw, 2rem);
-      margin-bottom: 1.5rem;
-    }
-
-    .install-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 0.75rem;
-    }
-
-    .install-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .install-desc {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 1rem;
-    }
-
-    .code-box {
-      background: var(--surface-code);
-      border-radius: 6px;
-      padding: 0.85rem 1.1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      direction: ltr;
-      text-align: left;
-      margin-bottom: 0.75rem;
-    }
-
-    .code-box code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
-      color: var(--ink);
-      overflow-x: auto;
-      white-space: nowrap;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 2px;
-    }
-
-    .code-block-pre {
-      background: var(--surface-code);
-      border-radius: 6px;
-      padding: 1rem 1.25rem;
-      direction: ltr;
-      text-align: left;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
-      color: var(--ink);
-      line-height: 1.5;
-    }
-
-    .copy-btn {
-      background: var(--surface);
-      border: 0;
-      color: var(--muted);
-      padding: 8px 14px;
-      min-height: 38px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      border-radius: 4px;
-      flex-shrink: 0;
-      transition: color 0.15s, background-color 0.15s;
-    }
-
-    .copy-btn:hover {
-      background: var(--surface-hover);
-      color: var(--ink);
-    }
-
-    /* Store Catalog Grid (Shop Links Only) */
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1rem;
-    }
-
-    .catalog-card {
-      background: var(--surface);
-      border-radius: 8px;
-      padding: clamp(1.25rem, 3vw, 1.75rem);
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: background-color 0.15s;
-      min-height: 160px;
-    }
-
-    .catalog-card:hover {
-      background: var(--surface-hover);
-    }
-
-    .catalog-name {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 0.5rem;
-      line-height: 1.4;
-    }
-
-    .catalog-desc {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 1.25rem;
-      line-height: 1.6;
-    }
-
-    .catalog-url {
-      color: var(--subtle);
-      font-size: 0.82rem;
-      direction: ltr;
-      text-align: left;
-    }
-
-    /* Protocol Links */
-    .specs-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.25rem;
-    }
-
-    .spec-pill {
-      background: var(--surface);
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 0.65rem 1.15rem;
-      min-height: 40px;
-      display: inline-flex;
-      align-items: center;
-      border-radius: 6px;
-      transition: background-color 0.15s;
-    }
-
-    .spec-pill:hover {
-      background: var(--surface-hover);
-    }
-
-    /* Footer */
-    footer {
-      padding-top: 3.5rem;
-      color: var(--subtle);
-      font-size: 0.88rem;
-      line-height: 1.8;
-    }
-
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-
-    footer a:hover {
-      color: var(--ink);
-    }
-
-    .legal-meta {
-      margin-top: 0.5rem;
-      font-size: 0.82rem;
-      color: var(--subtle);
-    }
-
-    /* Language display switching */
-    .lang-ar { display: none; }
-    html[dir="rtl"] .lang-en { display: none; }
-    html[dir="rtl"] .lang-ar { display: block; }
-    html[dir="rtl"] span.lang-ar,
-    html[dir="rtl"] a.lang-ar { display: inline-block; }
-
-    @media (max-width: 640px) {
-      .hero-actions { flex-direction: column; }
-      .btn-main, .btn-secondary { width: 100%; text-align: center; }
-      .code-box { flex-direction: column; align-items: stretch; gap: 0.6rem; }
-      .copy-btn { align-self: flex-end; }
-      .catalog-grid { grid-template-columns: 1fr; }
+    @media (max-width: 360px) {
+      .top { gap: 0.7rem; }
+      .top img { height: 2.1rem; }
+      .lang { padding-inline: 0.6rem; }
     }
   </style>
+  <script>
+    // Before the page draws, so an Arabic reader never sees English flash past.
+    (() => {
+      let lang;
+      try { lang = localStorage.getItem('alshhbaa_pref_lang'); } catch {}
+      if (!lang) lang = navigator.language?.startsWith('ar') ? 'ar' : 'en';
+      if (lang === 'ar') Object.assign(document.documentElement, { lang: 'ar', dir: 'rtl' });
+    })();
+  </script>
 </head>
 <body>
-
   <div class="wrap">
-    <!-- Top Nav: Logo + Language Toggle -->
-    <nav class="top-bar" aria-label="Main Navigation">
-      <a href="https://shop.alshhbaa.com/" class="brand-link" title="Alshhbaa Brassware Store">
-        <img 
-          src="https://shop.alshhbaa.com/logo.svg" 
-          alt="Alshhbaa Brassware" 
-          class="brand-logo"
-          width="170" 
-          height="68"
-          loading="eager"
-        >
-      </a>
-      <div class="lang-toggle" role="tablist" aria-label="Language Selector">
-        <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-        <button type="button" class="lang-btn" id="btn-ar" onclick="setLang('ar')">عربي</button>
-      </div>
-    </nav>
-
-    <!-- Hero Header -->
-    <header>
-      <div class="lang-en">
-        <h1>AI Agent Kit & MCP Hub</h1>
-        <p class="lead">
-          Integration directory and tools for AI agents and LLM assistants interacting with Alshhbaa Brassware (نحاسيات الشهباء), Saudi Arabia's premier handcrafted lighting and chandelier house.
-        </p>
-        <div class="hero-actions">
-          <a href="https://shop.alshhbaa.com/" class="btn-main">Visit Online Store (shop.alshhbaa.com)</a>
-          <a href="https://alshhbaa.com/" class="btn-secondary">Architectural Projects (alshhbaa.com)</a>
-        </div>
-      </div>
-
-      <div class="lang-ar">
-        <h1>بوابة وكلاء الذكاء الاصطناعي وخادم MCP</h1>
-        <p class="lead">
-          الدليل المرجعي والأدوات البرمجية لوكلاء ومساعدي الذكاء الاصطناعي للتكامل مع متجر نحاسيات الشهباء (Alshhbaa Brassware)، الصرح السعودي الرائد في تصنيع الثريات النحاسية الفاخرة والإنارة المعمارية في جدة.
-        </p>
-        <div class="hero-actions">
-          <a href="https://shop.alshhbaa.com/" class="btn-main">زيارة المتجر الإلكتروني (shop.alshhbaa.com)</a>
-          <a href="https://alshhbaa.com/" class="btn-secondary">مشاريع الإضاءة المعمارية (alshhbaa.com)</a>
-        </div>
-      </div>
+    <header class="top">
+      <a class="logo" href="https://shop.alshhbaa.com/"><img src="https://shop.alshhbaa.com/logo.svg" alt="Alshhbaa Brassware نحاسيات الشهباء" width="130" height="52"></a>
+      <a href="https://github.com/Alshhbaa/alshhbaa-agent-kit">GitHub</a>
+      <a href="https://www.npmjs.com/package/alshhbaa">npm</a>
+      <button type="button" class="lang"><span class="en" lang="ar">عربي</span><span class="ar" lang="en">English</span></button>
     </header>
+  </div>
 
-    <main>
-      <!-- Section 1: AI Agent & MCP Setup -->
-      <section>
-        <div class="lang-en">
-          <h2>Agent Setup & Protocol Endpoints</h2>
-          <p class="section-intro">Installation commands and configuration snippets to register the skill or connect the MCP server.</p>
-        </div>
-        <div class="lang-ar">
-          <h2>أوامر التثبيت وواجهات البروتوكول</h2>
-          <p class="section-intro">أوامر وإعدادات مباشرة لتثبيت المهارة أو ربط خادم MCP مع وكيل الذكاء الاصطناعي.</p>
-        </div>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <h1><span class="en">Connect your AI to Alshhbaa Brassware</span><span class="ar">اربط مساعدك الذكي بنحاسيات الشهباء</span></h1>
+        <p><span class="en">Search our chandeliers, read live prices and stock, and see finished projects from a terminal, an AI assistant or your own code. No account or API key.</span><span class="ar">ابحث في الثريات، واقرأ الأسعار والمخزون مباشرة، وتصفّح مشاريعنا المنفذة من سطر الأوامر أو مساعدك الذكي أو برنامجك. بلا حساب ولا مفتاح.</span></p>
+        <div class="cmd"><pre><code>npx alshhbaa search "ثريا كريستال"</code></pre></div>
+      </div>
+      <img src="https://shop.alshhbaa.com/media/products/tks-9983/tks-9983-d328562973d4.webp" alt="" width="1600" height="1600" fetchpriority="high">
+    </section>
 
-        <!-- Skill Install Command Card -->
-        <article class="install-card">
-          <div class="install-header">
-            <span class="install-title">
-              <span class="lang-en">1. Install Agent Skill</span>
-              <span class="lang-ar">1. تثبيت مهارة الوكيل</span>
-            </span>
+    <section class="wrap found">
+      <h2><span class="en">What that search finds</span><span class="ar">من نتائج هذا البحث</span></h2>
+      <p><span class="en">Real pieces from the store, each with its price, stock, sizes and photo. Product names are in Arabic, so Arabic words search best.</span><span class="ar">قطع حقيقية من المتجر، ومع كل قطعة سعرها وتوفرها ومقاساتها وصورتها.</span></p>
+      <ul class="pieces">
+        <li><a href="https://shop.alshhbaa.com/products/ttd-3374"><img loading="lazy" src="https://shop.alshhbaa.com/media/products/ttd-3374/ttd-3374-43b75a7c23d0.webp" alt="" width="1600" height="1600"><span lang="ar" dir="rtl">ثريا تاج ذهبية بسلة خرز كريستال وميداليات خزفية مزهرة</span><code>ttd-3374</code></a></li>
+        <li><a href="https://shop.alshhbaa.com/products/tkd-8785"><img loading="lazy" src="https://shop.alshhbaa.com/media/products/tkd-8785/tkd-8785-29608bf1f3c3.webp" alt="" width="1254" height="1254"><span lang="ar" dir="rtl">ثريا كريستال ذهبية بإحدى عشرة لمبة وقطرات كريستالية</span><code>tkd-8785</code></a></li>
+        <li><a href="https://shop.alshhbaa.com/products/tbk-6693"><img loading="lazy" src="https://shop.alshhbaa.com/media/products/tbk-6693/tbk-6693-8d133acc7a1e.webp" alt="" width="1600" height="1600"><span lang="ar" dir="rtl">ثريا بالون كريستال ذهبية بورود خزفية زرقاء وصفراء</span><code>tbk-6693</code></a></li>
+        <li><a href="https://shop.alshhbaa.com/products/tms-4836"><img loading="lazy" src="https://shop.alshhbaa.com/media/products/tms-4836/tms-4836-c3a5109762fa.webp" alt="" width="1600" height="1600"><span lang="ar" dir="rtl">ثريا مورانو شفافة بلمسات ذهبية بثمان لمبات</span><code>tms-4836</code></a></li>
+      </ul>
+    </section>
+
+    <div class="ways">
+      <div class="wrap">
+        <h2><span class="en">Four ways to connect</span><span class="ar">أربع طرق للربط</span></h2>
+
+        <section class="way" id="cli">
+          <div>
+            <h3><span class="en">Command line</span><span class="ar">سطر الأوامر</span></h3>
+            <p><span class="en">Runs with Node.js 18 or newer, with nothing to install. Add <bdi class="flag" dir="ltr">--json</bdi> for scripts and agents.</span><span class="ar">يعمل مع Node.js 18 فأحدث دون تثبيت. أضف <bdi class="flag" dir="ltr">--json</bdi> للبرامج والوكلاء.</span></p>
+            <p><a href="https://github.com/Alshhbaa/alshhbaa-agent-kit/tree/main/cli#commands"><span class="en">All commands and options</span><span class="ar">كل الأوامر والخيارات</span></a></p>
           </div>
-          <p class="install-desc">
-            <span class="lang-en">Adds catalog search, shipping estimation, and cart verification to your agent environment:</span>
-            <span class="lang-ar">تثبيت مهارة البحث في الكتالوج، وحساب تكاليف الشحن، وفحص السلة:</span>
-          </p>
-          <div class="code-box">
-            <code>npx skills add alshhbaa/alshhbaa-agent-kit</code>
-            <button type="button" class="copy-btn" onclick="copySnippet(this, 'npx skills add alshhbaa/alshhbaa-agent-kit')">Copy</button>
+          <div>
+            <div class="cmd"><pre><code>npx alshhbaa cart ttd-3374:2</code></pre></div>
+            <dl>
+              <div><dt><bdi>search</bdi></dt><dd><span class="en">Find products by words or category</span><span class="ar">البحث عن المنتجات بالكلمات أو القسم</span></dd></div>
+              <div><dt><bdi>product</bdi></dt><dd><span class="en">Price, stock and specifications of one piece</span><span class="ar">سعر القطعة وتوفرها ومواصفاتها</span></dd></div>
+              <div><dt><bdi>cart</bdi></dt><dd><span class="en">Total with VAT and shipping</span><span class="ar">الإجمالي مع الضريبة والشحن</span></dd></div>
+              <div><dt><bdi>categories, cities</bdi></dt><dd><span class="en">Store departments, and where we ship</span><span class="ar">أقسام المتجر ومدن التوصيل</span></dd></div>
+              <div><dt><bdi>order</bdi></dt><dd><span class="en">Order status, with the customer's own token</span><span class="ar">حالة الطلب، برمز العميل نفسه</span></dd></div>
+              <div><dt><bdi>projects, pricing</bdi></dt><dd><span class="en">Finished projects, and how custom work is priced</span><span class="ar">المشاريع المنفذة وتسعير الأعمال الخاصة</span></dd></div>
+              <div><dt><bdi>contact, status</bdi></dt><dd><span class="en">Showrooms and WhatsApp, and whether our services are up</span><span class="ar">المعارض والواتساب، وحالة خدماتنا</span></dd></div>
+              <div><dt><bdi>mcp</bdi></dt><dd><span class="en">Ready MCP settings for your AI client</span><span class="ar">إعدادات MCP جاهزة لمساعدك</span></dd></div>
+            </dl>
           </div>
-        </article>
+        </section>
 
-        <!-- MCP Server Connection Card -->
-        <article class="install-card">
-          <div class="install-header">
-            <span class="install-title">
-              <span class="lang-en">2. Connect MCP Server</span>
-              <span class="lang-ar">2. ربط خادم MCP</span>
-            </span>
+        <section class="way" id="mcp">
+          <div>
+            <h3><span class="en">MCP servers</span><span class="ar">خوادم MCP</span></h3>
+            <p><span class="en">For Claude, Cursor and any client that supports remote MCP servers over HTTP.</span><span class="ar">تعمل مع Claude وCursor وكل برنامج يدعم خوادم MCP عن بُعد.</span></p>
           </div>
-
-          <p class="install-desc">
-            <span class="lang-en">Add the streamable HTTP MCP server via CLI:</span>
-            <span class="lang-ar">إضافة خادم MCP المباشر عبر سطر الأوامر:</span>
-          </p>
-          <div class="code-box">
-            <code>claude mcp add alshhbaa-store https://shop.alshhbaa.com/.well-known/mcp</code>
-            <button type="button" class="copy-btn" onclick="copySnippet(this, 'claude mcp add alshhbaa-store https://shop.alshhbaa.com/.well-known/mcp')">Copy</button>
-          </div>
-
-          <p class="install-desc" style="margin-top: 1.25rem;">
-            <span class="lang-en">Or add to your client MCP configuration:</span>
-            <span class="lang-ar">أو أضف الإعداد في ملف تكوين خوادم MCP:</span>
-          </p>
-          <pre class="code-block-pre"><code>{
+          <div>
+            <h4><span class="en">Store: search, prices, stock and cart</span><span class="ar">المتجر: البحث والأسعار والمخزون والسلة</span></h4>
+            <div class="cmd"><pre><code>claude mcp add --transport http alshhbaa-store https://shop.alshhbaa.com/.well-known/mcp</code></pre></div>
+            <h4><span class="en">Projects: finished work, services and contact</span><span class="ar">المشاريع: أعمالنا وخدماتنا والتواصل</span></h4>
+            <div class="cmd"><pre><code>claude mcp add --transport http alshhbaa-projects https://alshhbaa.com/mcp</code></pre></div>
+            <h4><span class="en">Other clients</span><span class="ar">البرامج الأخرى</span></h4>
+            <div class="cmd"><pre><code>{
   "mcpServers": {
     "alshhbaa-store": {
       "type": "streamable-http",
       "url": "https://shop.alshhbaa.com/.well-known/mcp"
+    },
+    "alshhbaa-projects": {
+      "type": "streamable-http",
+      "url": "https://alshhbaa.com/mcp"
     }
   }
-}</code></pre>
-
-          <p class="install-desc" style="margin-top: 1.25rem;">
-            <span class="lang-en">Direct Streamable HTTP endpoint:</span>
-            <span class="lang-ar">الرابط المباشر لخادم MCP (Streamable HTTP):</span>
-          </p>
-          <div class="code-box">
-            <code>https://shop.alshhbaa.com/.well-known/mcp</code>
-            <button type="button" class="copy-btn" onclick="copySnippet(this, 'https://shop.alshhbaa.com/.well-known/mcp')">Copy</button>
+}</code></pre></div>
+            <p><span class="en">Building on our API? Each site also has a documentation server: <bdi>shop.alshhbaa.com/docs/mcp</bdi> and <bdi>alshhbaa.com/docs/mcp</bdi>.</span><span class="ar">وللمطورين خادم توثيق في كل موقع: <bdi>shop.alshhbaa.com/docs/mcp</bdi> و<bdi>alshhbaa.com/docs/mcp</bdi>.</span></p>
           </div>
-        </article>
+        </section>
 
-        <!-- Public Discovery Specs -->
-        <div class="specs-row">
-          <a href="https://shop.alshhbaa.com/llms.txt" class="spec-pill">llms.txt</a>
-          <a href="https://shop.alshhbaa.com/.well-known/agent-card.json" class="spec-pill">agent-card.json</a>
-          <a href="https://shop.alshhbaa.com/.well-known/openapi.json" class="spec-pill">OpenAPI 3.1.0</a>
-          <a href="https://shop.alshhbaa.com/.well-known/agent-permissions.json" class="spec-pill">agent-permissions.json</a>
-        </div>
-      </section>
+        <section class="way" id="sdk">
+          <div>
+            <h3><span class="en">JavaScript</span><span class="ar">جافاسكربت</span></h3>
+            <p><span class="en">The same npm package, for your own code. TypeScript types included.</span><span class="ar">الحزمة نفسها داخل برنامجك، مع أنواع TypeScript.</span></p>
+          </div>
+          <div>
+            <div class="cmd"><pre><code>npm install alshhbaa</code></pre></div>
+            <div class="cmd"><pre><code>import { createClient } from 'alshhbaa';
 
-      <!-- Section 2: Online Store Catalog Directory (Shop Links Only) -->
-      <section>
-        <div class="lang-en">
-          <h2>Store Catalog & Categories</h2>
-          <p class="section-intro">Direct dofollow links to official shopping categories on shop.alshhbaa.com with live Saudi shipping.</p>
-        </div>
-        <div class="lang-ar">
-          <h2>الأقسام التخصصية ومراجع الكتالوج</h2>
-          <p class="section-intro">روابط مباشرة لكافة أقسام وتصنيفات الشراء المعتمدة عبر متجر نحاسيات الشهباء الإلكتروني.</p>
-        </div>
+const alshhbaa = createClient();
+const { products } = await alshhbaa.searchProducts({ query: 'ثريا', limit: 5 });
+const quote = await alshhbaa.quoteCart([{ product: products[0].slug, quantity: 1 }]);
 
-        <div class="catalog-grid">
-          <!-- Store Link 1: Chandeliers Category -->
-          <a href="https://shop.alshhbaa.com/categories/chandeliers" class="catalog-card">
-            <div>
-              <div class="catalog-name">
-                <span class="lang-en">Luxury Brass Chandeliers</span>
-                <span class="lang-ar">ثريات نحاس فاخرة</span>
-              </div>
-              <div class="catalog-desc">
-                <span class="lang-en">Handcrafted classical and modern brass chandeliers, mosque fixtures, and grand palace lighting.</span>
-                <span class="lang-ar">أرقى تشكيلة من الثريات النحاسية الكلاسيكية والحديثة وثريات المساجد والقصور.</span>
-              </div>
-            </div>
-            <div class="catalog-url">shop.alshhbaa.com/categories/chandeliers</div>
-          </a>
+console.log(quote.total, quote.currency);</code></pre></div>
+          </div>
+        </section>
 
-          <!-- Store Link 2: Chandelier Accessories & Glass Cups -->
-          <a href="https://shop.alshhbaa.com/categories/accessories" class="catalog-card">
-            <div>
-              <div class="catalog-name">
-                <span class="lang-en">Chandelier Accessories & Glass Cups</span>
-                <span class="lang-ar">إكسسوارات وكاسات الثريات</span>
-              </div>
-              <div class="catalog-desc">
-                <span class="lang-en">Italian and Bohemian crystal glass cups (kassat), candle sleeves, chains, and authentic replacement parts.</span>
-                <span class="lang-ar">كاسات الزجاج والكريستال الإيطالي والبوهيمي وقطع الغيار الأصلية وإكسسوارات التعليق.</span>
-              </div>
-            </div>
-            <div class="catalog-url">shop.alshhbaa.com/categories/accessories</div>
-          </a>
-
-          <!-- Store Link 3: Table Lamps & Abajourat -->
-          <a href="https://shop.alshhbaa.com/categories/lamps" class="catalog-card">
-            <div>
-              <div class="catalog-name">
-                <span class="lang-en">Classic Brass Table Lamps</span>
-                <span class="lang-ar">أباجورات ومصابيح طاولة نحاسية</span>
-              </div>
-              <div class="catalog-desc">
-                <span class="lang-en">Refined classic table lamps, handcrafted brass bases, and hand-tailored luxury fabric lampshades.</span>
-                <span class="lang-ar">أباجورات طاولة فاخرة بقواعد نحاسية مشغولة يدويًا وقبعات قماشية راقية.</span>
-              </div>
-            </div>
-            <div class="catalog-url">shop.alshhbaa.com/categories/lamps</div>
-          </a>
-
-          <!-- Store Link 4: Wall Sconces & Appliques -->
-          <a href="https://shop.alshhbaa.com/categories/wall-sconces" class="catalog-card">
-            <div>
-              <div class="catalog-name">
-                <span class="lang-en">Brass Wall Sconces & Appliques</span>
-                <span class="lang-ar">إنارة جدارية وأبليكات نحاسية</span>
-              </div>
-              <div class="catalog-desc">
-                <span class="lang-en">Single and multi-arm cast brass wall sconces, heritage corridor fixtures, and ambient indoor lighting.</span>
-                <span class="lang-ar">أبليكات جدارية نحاسية مفردة ومزدوجة ومصابيح ممرات بطابع أصيل وفخم.</span>
-              </div>
-            </div>
-            <div class="catalog-url">shop.alshhbaa.com/categories/wall-sconces</div>
-          </a>
-
-          <!-- Store Link 5: Main Storefront -->
-          <a href="https://shop.alshhbaa.com/" class="catalog-card">
-            <div>
-              <div class="catalog-name">
-                <span class="lang-en">Alshhbaa Brassware Online Store</span>
-                <span class="lang-ar">متجر نحاسيات الشهباء الإلكتروني</span>
-              </div>
-              <div class="catalog-desc">
-                <span class="lang-en">Official e-commerce storefront with live stock, SAR pricing with 15% VAT, and nationwide express shipping.</span>
-                <span class="lang-ar">المتجر الإلكتروني الرسمي مع أسعار بالريال السعودي تشمل الضريبة وخيارات دفع وشحن متعددة.</span>
-              </div>
-            </div>
-            <div class="catalog-url">shop.alshhbaa.com/</div>
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-      <div>
-        <span class="lang-en">
-          © 2026 Alshhbaa Brassware. All rights reserved. 
-          Official Platforms: <a href="https://shop.alshhbaa.com/">Online Store</a> · <a href="https://alshhbaa.com/">Company Website</a> · <a href="https://alshhbaa.com/contact/">Showrooms in Jeddah</a>
-        </span>
-        <span class="lang-ar">
-          جميع الحقوق محفوظة © 2026 شركة نحاسيات الشهباء ذ.م.م.
-          المنصات الرسمية: <a href="https://shop.alshhbaa.com/">المتجر الإلكتروني</a> · <a href="https://alshhbaa.com/">الموقع الهندسي</a> · <a href="https://alshhbaa.com/contact/">معارض جدة</a>
-        </span>
+        <section class="way" id="skills">
+          <div>
+            <h3><span class="en">Agent skills</span><span class="ar">مهارات الوكلاء</span></h3>
+            <p><span class="en">Written instructions that teach an agent to use the store well. One command adds all six.</span><span class="ar">تعليمات تُعلّم الوكيل استخدام المتجر. أمر واحد يضيف المهارات الست.</span></p>
+          </div>
+          <div>
+            <div class="cmd"><pre><code>npx skills add Alshhbaa/alshhbaa-agent-kit</code></pre></div>
+            <dl>
+              <div><dt><a href="https://github.com/Alshhbaa/alshhbaa-agent-kit/blob/main/skills/alshhbaa-store/SKILL.md">store</a></dt><dd><span class="en">The store from start to finish</span><span class="ar">المتجر من البحث إلى السلة</span></dd></div>
+              <div><dt><a href="https://github.com/Alshhbaa/alshhbaa-agent-kit/blob/main/skills/alshhbaa-catalog-search/SKILL.md">catalog-search</a></dt><dd><span class="en">Finding the right piece</span><span class="ar">العثور على القطعة المناسبة</span></dd></div>
+              <div><dt><a href="https://github.com/Alshhbaa/alshhbaa-agent-kit/blob/main/skills/alshhbaa-lighting-advisor/SKILL.md">lighting-advisor</a></dt><dd><span class="en">Chandelier size and light for a room</span><span class="ar">مقاس الثريا وإضاءتها حسب الغرفة</span></dd></div>
+              <div><dt><a href="https://github.com/Alshhbaa/alshhbaa-agent-kit/blob/main/skills/alshhbaa-cart-checkout/SKILL.md">cart-checkout</a></dt><dd><span class="en">Totals, shipping and coupons</span><span class="ar">الإجمالي والشحن والقسائم</span></dd></div>
+              <div><dt><a href="https://github.com/Alshhbaa/alshhbaa-agent-kit/blob/main/skills/alshhbaa-order-tracking/SKILL.md">order-tracking</a></dt><dd><span class="en">Order status and invoices</span><span class="ar">حالة الطلب والفواتير</span></dd></div>
+              <div><dt><a href="https://github.com/Alshhbaa/alshhbaa-agent-kit/blob/main/skills/alshhbaa-mcp-integration/SKILL.md">mcp-integration</a></dt><dd><span class="en">Connecting the MCP servers</span><span class="ar">ربط خوادم MCP</span></dd></div>
+            </dl>
+          </div>
+        </section>
       </div>
-    </footer>
-  </div>
+    </div>
+
+    <section class="wrap limits">
+      <h2><span class="en">A person always buys</span><span class="ar">الشراء بيد العميل</span></h2>
+      <ul>
+        <li><span class="en">An agent can prepare a cart. It must not pay or confirm an order; the customer does that at <a href="https://shop.alshhbaa.com/">shop.alshhbaa.com</a>.</span><span class="ar">يجهّز الوكيل السلة، ولا يدفع ولا يؤكد الطلب. العميل يُتم الشراء في <a href="https://shop.alshhbaa.com/">shop.alshhbaa.com</a>.</span></li>
+        <li><span class="en">Prices are in Saudi riyals and include 15% VAT.</span><span class="ar">الأسعار بالريال السعودي وتشمل ضريبة القيمة المضافة 15٪.</span></li>
+        <li><span class="en">Order details stay private. Only the customer's own token opens them.</span><span class="ar">بيانات الطلب خاصة، ولا تُفتح إلا برمز العميل.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <div>
+          <h2><span class="en">For developers</span><span class="ar">للمطورين</span></h2>
+          <ul>
+            <li><a href="https://shop.alshhbaa.com/docs/api"><span class="en">Store API</span><span class="ar">واجهة المتجر البرمجية</span></a></li>
+            <li><a href="https://shop.alshhbaa.com/openapi.json">OpenAPI</a></li>
+            <li><a href="https://alshhbaa.com/developers/"><span class="en">Website API</span><span class="ar">واجهة الموقع البرمجية</span></a></li>
+            <li><a href="https://status.alshhbaa.com/"><span class="en">Service status</span><span class="ar">حالة الخدمات</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2><span class="en">For agents</span><span class="ar">للوكلاء</span></h2>
+          <ul>
+            <li><a href="https://shop.alshhbaa.com/llms.txt"><span class="en">Store llms.txt</span><span class="ar"><bdi>llms.txt</bdi> للمتجر</span></a></li>
+            <li><a href="https://alshhbaa.com/llms.txt"><span class="en">Website llms.txt</span><span class="ar"><bdi>llms.txt</bdi> للموقع</span></a></li>
+            <li><a href="https://shop.alshhbaa.com/.well-known/agent-card.json"><span class="en">Agent card</span><span class="ar">بطاقة الوكيل</span></a></li>
+            <li><a href="https://shop.alshhbaa.com/.well-known/agent-permissions.json"><span class="en">Agent permissions</span><span class="ar">صلاحيات الوكلاء</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2><span class="en">Shop and visit</span><span class="ar">التسوق والزيارة</span></h2>
+          <ul>
+            <li><a href="https://shop.alshhbaa.com/categories/chandeliers"><span class="en">Chandeliers</span><span class="ar">الثريات</span></a></li>
+            <li><a href="https://shop.alshhbaa.com/categories/lamps"><span class="en">Lamps</span><span class="ar">الأباجورات</span></a></li>
+            <li><a href="https://shop.alshhbaa.com/categories/accessories"><span class="en">Chandelier parts and glass</span><span class="ar">إكسسوارات الثريات</span></a></li>
+            <li><a href="https://alshhbaa.com/contact/"><span class="en">Showrooms in Jeddah</span><span class="ar">معارضنا في جدة</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal"><span class="en">© 2026 Alshhbaa Brassware. The kit is open source under the MIT License.</span><span class="ar">© 2026 نحاسيات الشهباء. الأدوات مفتوحة المصدر برخصة MIT.</span></p>
+    </div>
+  </footer>
 
   <script>
-    function setLang(lang) {
-      const html = document.documentElement;
-      const btnEn = document.getElementById('btn-en');
-      const btnAr = document.getElementById('btn-ar');
-      if (lang === 'ar') {
-        html.setAttribute('lang', 'ar');
-        html.setAttribute('dir', 'rtl');
-        btnAr.classList.add('active');
-        btnEn.classList.remove('active');
-        localStorage.setItem('alshhbaa_pref_lang', 'ar');
-      } else {
-        html.setAttribute('lang', 'en');
-        html.setAttribute('dir', 'ltr');
-        btnEn.classList.add('active');
-        btnAr.classList.remove('active');
-        localStorage.setItem('alshhbaa_pref_lang', 'en');
-      }
-    }
+    const root = document.documentElement;
+    const words = { en: ['Copy', 'Copied', 'Select it'], ar: ['نسخ', 'نُسخ', 'حدّد النص'] };
 
-    function copySnippet(btn, text) {
-      navigator.clipboard.writeText(text).then(() => {
-        const original = btn.textContent;
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = original; }, 2000);
+    for (const box of document.querySelectorAll('.cmd')) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.addEventListener('click', async () => {
+        const [copy, copied, failed] = words[root.lang];
+        try {
+          await navigator.clipboard.writeText(box.querySelector('code').textContent);
+          button.textContent = copied;
+        } catch {
+          button.textContent = failed;
+        }
+        setTimeout(() => { button.textContent = words[root.lang][0]; }, 1800);
       });
+      box.append(button);
     }
 
-    // Persist language or default to English
-    (function init() {
-      const saved = localStorage.getItem('alshhbaa_pref_lang');
-      if (saved === 'ar') {
-        setLang('ar');
-      } else {
-        setLang('en');
-      }
-    })();
+    const label = () => {
+      for (const button of document.querySelectorAll('.cmd button')) button.textContent = words[root.lang][0];
+    };
+    label();
+
+    document.querySelector('.lang').addEventListener('click', () => {
+      const lang = root.lang === 'ar' ? 'en' : 'ar';
+      Object.assign(root, { lang, dir: lang === 'ar' ? 'rtl' : 'ltr' });
+      try { localStorage.setItem('alshhbaa_pref_lang', lang); } catch {}
+      label();
+    });
   </script>
 </body>
 </html>
