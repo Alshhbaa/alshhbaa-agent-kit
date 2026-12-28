@@ -1,0 +1,26 @@
+# Publishes cli/ to npm when a tag such as cli-v1.0.1 is pushed. npm trusts this
+# workflow directly, so there is no token to store or leak.
+name: Publish CLI
+on:
+  push:
+    tags: ['cli-v*']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: The tag matches the package version
+        run: test "$GITHUB_REF_NAME" = "cli-v$(node -p "require('./package.json').version")"
+      - run: npm install -g npm@11
+      - run: npm test
+      - run: npm publish --access public
