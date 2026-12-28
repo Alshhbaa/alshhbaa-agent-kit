@@ -32,6 +32,44 @@ export interface ProductPage {
   pagination: { limit: number; nextCursor: string | null; hasMore: boolean };
 }
 
+export interface CentimetreRange {
+  min: number;
+  ideal: number;
+  max: number;
+}
+
+export interface SizeAdvice {
+  space: string;
+  usedMetres: { length: number; width?: number; height: number };
+  /** No height was given, so a usual ceiling was used. */
+  ceilingAssumed: boolean;
+  chandeliers: number;
+  diameterCm: CentimetreRange;
+  heightCm: CentimetreRange;
+  floorToBottomCm: number;
+  ceilingTooLow: boolean;
+  lumensEach: number;
+  calculatorUrl: string;
+  products: Array<{
+    id: number;
+    name: string;
+    sku: string;
+    slug: string;
+    /** SAR including VAT; null when priced on request. */
+    price: number | null;
+    diameterCm: number;
+    heightCm: number | null;
+    fit: 'ideal' | 'near';
+    url: string;
+  }>;
+}
+
+export interface PreparedMessage {
+  message: string;
+  whatsappUrl: string;
+  items: Array<{ productId: number; name: string; sku: string; quantity: number; price: number | null; url: string }>;
+}
+
 export interface Product {
   id: number;
   name: string;
@@ -89,10 +127,32 @@ export interface ClientOptions {
 }
 
 export interface Client {
-  searchProducts(options?: { query?: string; category?: string; limit?: number; cursor?: string }): Promise<ProductPage>;
+  searchProducts(options?: {
+    query?: string;
+    category?: string;
+    /** SAR, VAT included. */
+    maxPrice?: number;
+    inStock?: boolean;
+    limit?: number;
+    cursor?: string;
+  }): Promise<ProductPage>;
   getProduct(idOrSlug: string | number): Promise<Product>;
   listCategories(options?: { limit?: number }): Promise<Category[]>;
   quoteCart(items: Array<{ product: string | number; quantity?: number }>): Promise<CartQuote>;
+  recommendSize(options: {
+    space?: 'room' | 'majlis' | 'dining' | 'stairwell' | 'dome' | 'hall';
+    /** Metres. For a dome, its diameter. */
+    length: number;
+    /** Metres. Not needed for a dome. */
+    width?: number;
+    height?: number;
+    maxPrice?: number;
+    limit?: number;
+  }): Promise<SizeAdvice>;
+  prepareMessage(
+    items: Array<{ product: string | number; quantity?: number }>,
+    options?: { note?: string },
+  ): Promise<PreparedMessage>;
   searchCities(options?: { query?: string; limit?: number }): Promise<Array<{ id: string; label: string; value: string }>>;
   getOrderStatus(options: { id: string | number; token: string }): Promise<Record<string, unknown>>;
   listProjects(options?: { category?: string; limit?: number; cursor?: string }): Promise<{

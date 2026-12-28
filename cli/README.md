@@ -14,10 +14,12 @@ Or install it with `npm install -g alshhbaa`. It needs Node.js 18 or newer and h
 
 | Command | What it does |
 | --- | --- |
-| `alshhbaa search [words]` | Find products. `--category <slug>`, `--limit`, `--cursor` |
+| `alshhbaa search [words]` | Find products. `--category <slug>`, `--max-price <SAR>`, `--in-stock`, `--limit`, `--cursor` |
 | `alshhbaa product <slug\|id>` | Price, stock and specifications |
 | `alshhbaa categories` | Store departments and their slugs |
 | `alshhbaa cart <slug\|id>[:qty] ...` | Price a cart with VAT and shipping |
+| `alshhbaa size <length>x<width>` | Chandelier size for a space, in metres, with pieces in stock that fit. `--space`, `--height`, `--max-price`, `--limit` |
+| `alshhbaa message <slug\|id>[:qty] ...` | A WhatsApp link with the pieces written in, for you to send. `--note` |
 | `alshhbaa cities [name]` | Cities we ship to |
 | `alshhbaa order <id> --token <token>` | Order status |
 | `alshhbaa projects [words]` | Completed installations. `--category`, `--limit`, `--cursor` |
@@ -51,7 +53,7 @@ console.log(quote.total, quote.currency);
 
 Types are included. Failed calls throw `AlshhbaaError` with `code`, `status` and, when rate limited, `retryAfter` in seconds.
 
-Methods: `searchProducts`, `getProduct`, `listCategories`, `quoteCart`, `searchCities`, `getOrderStatus`, `listProjects`, `searchProjects`, `getPricing`, `getContact`, `getStatus`.
+Methods: `searchProducts`, `getProduct`, `listCategories`, `quoteCart`, `recommendSize`, `prepareMessage`, `searchCities`, `getOrderStatus`, `listProjects`, `searchProjects`, `getPricing`, `getContact`, `getStatus`.
 
 ## Links
 

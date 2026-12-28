@@ -7,10 +7,13 @@ const HELP = `alshhbaa ${VERSION}: Alshhbaa Brassware (نحاسيات الشهب
 Usage: alshhbaa <command> [options]
 
 Store (shop.alshhbaa.com)
-  search [words]            Find products  (--category <slug>, --limit, --cursor)
+  search [words]            Find products  (--category <slug>, --max-price <SAR>, --in-stock, --limit, --cursor)
   product <slug|id>         Price, stock and specifications
   categories                List store departments
   cart <slug|id>[:qty] ...  Price a cart with VAT and shipping (orders nothing)
+  size <length>x<width>     Chandelier size for a space, in metres, with pieces that fit
+                            (--space, --height, --max-price, --limit)
+  message <slug|id>[:qty]   A WhatsApp link with the pieces written in, for you to send  (--note)
   cities [name]             Cities we ship to
   order <id> --token <t>    Order status, with the token from the customer's order link
 
@@ -24,6 +27,7 @@ Other
   mcp                       Print the MCP server config for AI clients
 
 Options
+  --space <kind>            room (default), majlis, dining, stairwell, dome or hall
   --json                    Print JSON (for scripts and agents)
   --lang <ar|en>            Language of website content (default: en)
   -h, --help   -v, --version
@@ -34,6 +38,7 @@ Buying is always finished by a person at https://shop.alshhbaa.com/checkout
 Examples
   npx alshhbaa search "ثريا كريستال" --limit 5
   npx alshhbaa cart ttd-3374:2 --json
+  npx alshhbaa size 9x5 --space majlis --height 3.2
 
 Exit codes: 0 ok, 1 failed, 2 wrong usage, 3 not found`;
 
@@ -44,6 +49,8 @@ const MCP_CONFIG = {
   },
 };
 
+const SPACES = ['room', 'majlis', 'dining', 'stairwell', 'dome', 'hall'];
+
 class UsageError extends Error {}
 
 const sar = (value) => `${Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })} SAR`;
@@ -53,6 +60,12 @@ function wholeNumber(value, name, max) {
   const number = Number(value);
   if (!/^\d+$/.test(value) || number < 1 || number > max)
     throw new UsageError(`${name} must be a whole number from 1 to ${max}`);
+  return number;
+}
+
+function positiveNumber(value, name) {
+  const number = Number(value);
+  if (!value?.trim() || !Number.isFinite(number) || number <= 0) throw new UsageError(`${name} must be a number above 0`);
   return number;
 }
 
@@ -104,6 +117,40 @@ const commands = {
       ...q.items.map((i) => i.url),
     );
     return [q, lines.join('\n')];
+  },
+  async size(api, words, { maxPrice, limit }, { space = 'room', height }) {
+    if (!SPACES.includes(space)) throw new UsageError(`--space must be one of: ${SPACES.join(', ')}`);
+    const dome = space === 'dome';
+    const measures = needOne(words, dome ? 'diameter in metres, such as 4' : 'size in metres, such as 5x4').split(/[x×*]/i);
+    if (measures.length !== (dome ? 1 : 2))
+      throw new UsageError(dome ? 'A dome takes its diameter only, such as 4' : 'Give length and width, such as 5x4');
+    const [length, width] = measures.map((value) => positiveNumber(value, 'Each measurement'));
+    const data = await api.recommendSize({
+      space,
+      length,
+      width,
+      height: height === undefined ? undefined : positiveNumber(height, '--height'),
+      maxPrice,
+      limit,
+    });
+    if (data.ceilingTooLow)
+      return [data, `The ceiling is too low for a hanging chandelier: choose a light that sits against it.\n${data.calculatorUrl}`];
+    const { diameterCm: d, heightCm: h } = data;
+    const lines = [
+      `${data.chandeliers} x chandelier, ${d.min}-${d.max} cm wide, ${h.min}-${h.max} cm tall`,
+      `Bottom of the chandelier ${data.floorToBottomCm} cm above the floor`,
+    ];
+    if (data.ceilingAssumed) lines.push(`For a ${data.usedMetres.height} m ceiling; add --height for yours`);
+    lines.push('', data.products.length ? 'In stock and fits:' : 'Nothing in stock fits right now.');
+    for (const p of data.products)
+      lines.push(`${p.name}\n  ${p.slug}  ${p.diameterCm} cm  ${p.price === null ? 'price on request' : sar(p.price)}\n  ${p.url}`);
+    lines.push('', data.calculatorUrl);
+    return [data, lines.join('\n')];
+  },
+  async message(api, words, _options, { note }) {
+    if (!words.length) throw new UsageError('Give at least one product, such as ttd-3374:2');
+    const data = await api.prepareMessage(words.map(cartItem), { note });
+    return [data, `${data.message}\n\nNothing was sent. Open this to send it:\n${data.whatsappUrl}`];
   },
   async cities(api, words, { limit }) {
     const data = await api.searchCities({ query: words.join(' '), limit });
@@ -160,6 +207,11 @@ function readArguments(argv) {
         category: { type: 'string' },
         limit: { type: 'string' },
         cursor: { type: 'string' },
+        'max-price': { type: 'string' },
+        'in-stock': { type: 'boolean' },
+        space: { type: 'string' },
+        height: { type: 'string' },
+        note: { type: 'string' },
         token: { type: 'string', default: process.env.ALSHHBAA_ORDER_TOKEN },
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'v' },
@@ -179,6 +231,8 @@ async function main(argv) {
   if (!['ar', 'en'].includes(values.lang)) throw new UsageError('--lang must be ar or en');
 
   const options = { category: values.category, cursor: values.cursor };
+  if (values['in-stock']) options.inStock = true;
+  if (values['max-price'] !== undefined) options.maxPrice = positiveNumber(values['max-price'], '--max-price');
   if (values.limit !== undefined) options.limit = wholeNumber(values.limit, '--limit', 50);
 
   const api = createClient({

@@ -8,6 +8,20 @@ import pkg from '../package.json' with { type: 'json' };
 
 const BIN = fileURLToPath(new URL('../bin/alshhbaa.js', import.meta.url));
 const LAMP = { id: 7, slug: 'lamp-7', name: 'ثريا', sku: 'LAMP-7', price: 115, inStock: true, stockQuantity: 1 };
+// Echoes what was asked, in the shape of both answers.
+const sized = (params) => ({
+  asked: Object.fromEntries(params),
+  chandeliers: 1,
+  diameterCm: { min: 65, ideal: 75, max: 85 },
+  heightCm: { min: 60, ideal: 70, max: 80 },
+  usedMetres: { height: 3 },
+  ceilingAssumed: !params.has('height'),
+  floorToBottomCm: 220,
+  products: [],
+  calculatorUrl: 'u',
+  message: 'm',
+  whatsappUrl: 'w',
+});
 let server;
 let origin;
 
@@ -26,6 +40,8 @@ before(async () => {
         pagination: { limit: 1, nextCursor: null, hasMore: false },
       });
     }
+    if (url.pathname === '/api/v1/chandelier-size' || url.pathname === '/api/v1/whatsapp-message')
+      return send(200, sized(url.searchParams));
     if (url.pathname === '/.well-known/mcp') {
       let raw = '';
       for await (const chunk of req) raw += chunk;
@@ -71,11 +87,19 @@ test('cart accepts a slug or id and warns when stock is short', async () => {
   assert.match((await run('cart', '7:2')).stdout, /Only 1 in stock/);
 });
 
+test('size and message send what was typed', async () => {
+  const size = JSON.parse((await run('size', '5x4', '--space', 'majlis', '--max-price', '900', '--json')).stdout);
+  assert.deepEqual(size.asked, { space: 'majlis', length: '5', width: '4', max_price: '900' });
+  assert.match((await run('size', '4', '--space', 'dome')).stdout, /65-85 cm wide[^]*add --height/);
+  const message = JSON.parse((await run('message', 'lamp-7:2', '--note', 'hi', '--json')).stdout);
+  assert.deepEqual(message.asked, { items: '7:2', note: 'hi' });
+});
+
 test('exit codes and JSON errors', async () => {
   const missing = await run('product', 'nope', '--json');
   assert.equal(missing.code, 3);
   assert.equal(JSON.parse(missing.stderr).error.code, 'not_found');
-  for (const args of [['bogus'], ['cart'], ['cart', 'a:0'], ['search', '--limit', '99'], ['search', '--nope'], ['order', '1']])
+  for (const args of [['bogus'], ['cart'], ['cart', 'a:0'], ['search', '--limit', '99'], ['search', '--nope'], ['search', '--max-price', 'cheap'], ['size', '5'], ['size', '5xa'], ['size', '4x4', '--space', 'cave'], ['message'], ['order', '1']])
     assert.equal((await run(...args)).code, 2, args.join(' '));
   const busy = await run('search', 'busy');
   assert.equal(busy.code, 1);

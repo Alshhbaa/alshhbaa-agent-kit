@@ -1,4 +1,4 @@
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 
 export class AlshhbaaError extends Error {
   constructor(message, { status = 0, code = 'error', retryAfter } = {}) {
@@ -102,8 +102,17 @@ export function createClient({
 
   return {
     /** Search or list products. Prices include 15% VAT. */
-    async searchProducts({ query, category, limit = 10, cursor } = {}) {
-      const data = await request(shop('/api/v1/products', { q: query, category, limit, cursor }));
+    async searchProducts({ query, category, maxPrice, inStock, limit = 10, cursor } = {}) {
+      const data = await request(
+        shop('/api/v1/products', {
+          q: query,
+          category,
+          max_price: maxPrice,
+          in_stock: inStock ? 1 : undefined,
+          limit,
+          cursor,
+        }),
+      );
       return {
         ...data,
         products: data.products.map((product) => ({
@@ -131,6 +140,22 @@ export function createClient({
         ...quote,
         items: quote.items.map((item) => ({ ...item, stockQuantity: stockById.get(item.productId) })),
       };
+    },
+    /** The chandelier size for a space, in metres, with pieces in stock that fit. */
+    recommendSize({ space, length, width, height, maxPrice, limit }) {
+      return request(
+        shop('/api/v1/chandelier-size', { space, length, width, height, max_price: maxPrice, limit }),
+      );
+    },
+    /** A WhatsApp link with the pieces written in. Items take a product id or slug. Sends nothing. */
+    async prepareMessage(items, { note } = {}) {
+      const products = await Promise.all(items.map((item) => getProduct(item.product)));
+      return request(
+        shop('/api/v1/whatsapp-message', {
+          items: products.map((product, index) => `${product.id}:${items[index].quantity ?? 1}`).join(','),
+          note,
+        }),
+      );
     },
     async searchCities({ query, limit = 10 } = {}) {
       return (await request(shop('/api/v1/cities', { q: query, limit }))).suggestions;
